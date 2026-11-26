@@ -36,7 +36,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import tropical_core  # noqa: E402
+import aip_core  # noqa: E402
 
 from lime.lime_tabular import LimeTabularExplainer  # noqa: E402
 import shap  # noqa: E402
@@ -264,7 +264,7 @@ def run_dataset(ds, radii_all):
     pick.sort()
     work_idx, work_r = indices_kept[pick], radii_kept[pick]
 
-    net = tropical_core.ReLUMLP.from_sklearn(mlp)
+    net = aip_core.ReLUMLP.from_sklearn(mlp)
     f_logit = make_logit_fn(net)
     dmax = check_logit_fn(net, mlp, X)
     if dmax > 1e-6:

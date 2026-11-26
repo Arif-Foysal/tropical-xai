@@ -30,11 +30,11 @@ experiments — every number in the paper is checked against a rerun, and
 
 ## Use as a library
 
-The engine is `tropical_core.py` — numpy-only, no framework lock-in. Drop it
+The engine is `aip_core.py` — numpy-only, no framework lock-in. Drop it
 next to any trained sklearn MLP:
 
 ```python
-from tropical_core import ReLUMLP, escape_radius, aip_constraints
+from aip_core import ReLUMLP, escape_radius, aip_constraints
 import numpy as np
 
 net = ReLUMLP.from_sklearn(mlp)          # any MLPClassifier (or raw weights)
@@ -82,7 +82,7 @@ from scratch.
 ## Layout
 
 ```
-tropical_core.py         numpy-only engine: ReLUMLP, streaming Jacobian, AIP,
+aip_core.py              numpy-only engine: ReLUMLP, streaming Jacobian, AIP,
                          escape radius, Theorems 1-2 machinery
 experiments/
   e1_synthetic_radius.py E1  radius vs. brute-force oracle (20 nets)

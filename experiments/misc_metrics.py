@@ -35,7 +35,7 @@ import shap
 import torch
 
 from experiments.common import ReLULogitProba, sample_ball
-from tropical_core import ReLUMLP, escape_radius, save_results, streaming_jacobian
+from aip_core import ReLUMLP, escape_radius, save_results, streaming_jacobian
 
 RESULTS_DIR = ROOT / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)

@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tropical_core import (ReLUMLP, aip_constraints, bruteforce_escape_radius,
+from aip_core import (ReLUMLP, aip_constraints, bruteforce_escape_radius,
                            escape_radius, save_results)
 
 RESULTS_DIR = ROOT / "results"

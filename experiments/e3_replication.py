@@ -53,7 +53,7 @@ import shap
 from lime.lime_tabular import LimeTabularExplainer
 from scipy.stats import spearmanr
 
-from tropical_core import ReLUMLP, escape_radius, format_result, save_results
+from aip_core import ReLUMLP, escape_radius, format_result, save_results
 from experiments.common import ReLULogitProba
 
 RESULTS_DIR = ROOT / "results"

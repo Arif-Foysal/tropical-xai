@@ -1,9 +1,8 @@
 """
-tropical-xai core library — trimmed for the IEEE-Access AIP audit paper.
+aip_core — core library for the IEEE Access paper's AIP audit package.
 
-This file is a dependency-free (numpy-only) subset of the repo's
-`src/tropical_core.py`, containing exactly the pieces the paper's
-experiments need:
+Dependency-free (numpy-only) engine containing exactly the pieces the
+paper's experiments need:
 
   - ReLUMLP              — minimal numpy-only feedforward ReLU network
   - streaming_jacobian   — layer-wise input-Jacobian propagation (§4.1)
@@ -12,13 +11,14 @@ experiments need:
   - aip_constraints      — half-space description of the AIP at x0
   - format_result, save_results — [RESULT]-line / JSON output helpers
 
-Removed vs. the repo core: `chamber_walk` (counterfactual experiments,
-belong to a different paper), torch hooks, and Kaggle-mount discovery.
+Not included: chamber walks / counterfactual experiments, torch hooks, and
+Kaggle-mount discovery.
 
-Message from thesis.tex mapping:
-  escape_radius : Section "The escape radius", Theorem "Radius" (r = min_i |a_i(x0)| / ||w_i||_*)
+Concept-to-implementation map:
+  escape_radius : "The escape radius", Theorem 2 (thm:radius)
+                  (r = min_i |a_i(x0)| / ||w_i||_*)
   streaming_jacobian : §4.1 streaming Jacobian (J^ell = W^ell D^ell-1 J^ell-1)
-  aip_constraints : Definition "AIP" half-space description
+  aip_constraints : Definition "AIP" half-space description (Theorem 1, thm:aip)
   bruteforce_escape_radius : independent numerical oracle used as ground truth in E1
 """
 

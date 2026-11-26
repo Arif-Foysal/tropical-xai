@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "figures"))
 from sklearn.datasets import make_moons
 from sklearn.neural_network import MLPClassifier
 
-import tropical_core as core
+import aip_core as core
 from style import COLUMN_WIDTH, PALETTE, setup, save
 
 

@@ -36,7 +36,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import tropical_core  # noqa: E402
+import aip_core  # noqa: E402
 
 from lime.lime_tabular import LimeTabularExplainer  # noqa: E402
 import shap  # noqa: E402
@@ -276,10 +276,10 @@ def run_seed(ds, seed, X, y, NUM, CAT):
     except Exception:
         auc = float("nan")
 
-    net = tropical_core.ReLUMLP.from_sklearn(mlp)
+    net = aip_core.ReLUMLP.from_sklearn(mlp)
     radii = np.empty(X_te.shape[0])
     for k in range(X_te.shape[0]):
-        radii[k], _ = tropical_core.escape_radius(net, X_te[k], norm="l2")
+        radii[k], _ = aip_core.escape_radius(net, X_te[k], norm="l2")
 
     keep = radii >= RADIUS_FLOOR
     indices_kept = np.arange(len(radii))[keep]

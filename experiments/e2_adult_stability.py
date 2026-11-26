@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tropical_core import ReLUMLP, save_results
+from aip_core import ReLUMLP, save_results
 from experiments.common import (ReLULogitProba, bootstrap_ci, jaccard3,
                                 logit_grad, make_ig, make_kshap, make_lime,
                                 make_smoothgrad, topk_set)

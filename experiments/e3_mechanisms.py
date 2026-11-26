@@ -42,7 +42,7 @@ if str(ROOT) not in sys.path:
 
 import shap
 
-from tropical_core import ReLUMLP, save_results
+from aip_core import ReLUMLP, save_results
 from experiments.common import (ReLULogitProba, jaccard3, logit_grad,
                                 same_region, sample_ball)
 

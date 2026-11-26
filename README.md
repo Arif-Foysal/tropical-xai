@@ -48,6 +48,13 @@ python experiments/e3f_multiseed.py && python verify.py e3f_multiseed
 checking the plumbing. Its reduced point counts do not meet the table
 tolerances, so run the full suite for the numbers.
 
+## Claim verification without a full rerun
+
+The archived `results/*.json` produced by the paper's executed runs ship with
+the repository, so `python verify.py` alone re-checks all 94 claims in
+seconds. Delete `results/` (or run the experiments) to regenerate everything
+from scratch.
+
 ## Layout
 
 ```

@@ -1,12 +1,12 @@
 #!/usr/bin/env python
 """
 Experiment E1 — synthetic escape-radius validation (streaming vs. brute-force).
-Manuscript: Section V-A (Result RQ1), Algorithm 2, Fig. 2, Theorem 2.
+Manuscript: Sec. V-A, Algorithm 1 (alg:streaming), Fig. 4, Theorem 2 (thm:radius).
 
 Protocol (as in the paper):
   Four random ReLU networks of varying depth/width, five test points each
   (twenty test cases total). For every point:
-    r_stream : exact streaming-Jacobian escape radius (Algorithm 2)
+    r_stream : exact streaming-Jacobian escape radius (Algorithm 1)
     r_bf     : independent numerical oracle — binary search over 512 random
                unit directions, minimum flip distance taken.
   Claims reproduced:
@@ -63,7 +63,7 @@ def main():
         for inp_idx in range(N_INPUTS_PER_NET):
             x0 = RNG.standard_normal(dims[0])
 
-            # 1. Streaming exact escape radius (Algorithm 2).
+            # 1. Streaming exact escape radius (Algorithm 1).
             r_stream, info = escape_radius(net, x0, norm="l2")
 
             # 2. Brute-force oracle (random-direction binary search).

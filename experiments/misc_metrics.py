@@ -6,7 +6,7 @@ claims but live outside the main sweep loops:
   1. Streaming-Jacobian runtime vs torch autograd, plus peak traced memory
      (Fig. 12; §IV-C "0.10 ms vs 0.63 ms, ~82 KB").  Repeated on the bundled
      Adult net.
-  2. Helper radius statistics per dataset (Fig. 13): r/sigma-bar ratios.
+  2. Helper radius statistics per dataset (Table 7): r/sigma-bar ratios.
   3. KernelSHAP budget sweep on Adult (Fig. 3(b), §V-B/§V-C): median relative
      error of the kernel estimate vs the exact Shapley value at coalition
      budgets {100, 1000, 5000, 10000} (l1 disabled).

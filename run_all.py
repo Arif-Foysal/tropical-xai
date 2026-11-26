@@ -1,13 +1,16 @@
 #!/usr/bin/env python
 """
-One-command reproducible pipeline. From code/:
+One-command reproducible pipeline. From the repository root:
 
     python run_all.py            # full suite
     python run_all.py --smoke    # reduced smoke configuration (minutes)
 
-Runs the experiments in dependency order (e1 first -- no dependencies; then
-the three E3 datasets, then E2, then misc), then verify.py against
-paper_values.json. Returns 0 when every claim passes.
+Runs the experiments in dependency order — e1 (radius, no dependencies); the
+four-dataset two-cohort replication; the logit-target control (E3e); the
+five-seed replication (E3f, the heaviest step); the KernelSHAP mechanism
+controls; E2 (Adult stability + bootstrap CIs); and the runtime/memory
+metrics — then verify.py against paper_values.json. Returns 0 when every
+claim passes.
 """
 from __future__ import annotations
 
@@ -42,6 +45,8 @@ def main():
     steps = [
         ("e1", "e1_synthetic_radius.py"),
         ("e3_replication", "e3_replication.py"),
+        ("e3e_logit", "e3e_logit_target.py"),
+        ("e3f_multiseed", "e3f_multiseed.py"),
         ("e3_mechanisms", "e3_mechanisms.py"),
         ("e2", "e2_adult_stability.py"),
         ("misc", "misc_metrics.py"),

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
 Experiment E2 — within-AIP attribution stability on the Adult network.
-Manuscript: Section V-B (Result RQ2), Fig. 3(a), Fig. 9; Algorithm 3, Theorem 1.
+Manuscript: Sec. V-B, Fig. 6(a), Fig. 5; Algorithm 2 (alg:audit), Theorem 1 (thm:aip).
 
 Part A (E2 archive phase2b): methods use their DEFAULT sampling while the
 perturbation is confined to B(x0, eta*r). Headline numbers at eta = 0.9:

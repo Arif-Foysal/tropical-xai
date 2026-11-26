@@ -1,8 +1,8 @@
-# A Geometric Benchmark for Local Explanations in ReLU Networks — reproducible companion
+# tropical-xai — reproducible companion (step-by-step rebuild tutorial)
 
 This directory reproduces, from a clean checkout, every number in the IEEE-Access
-manuscript *"Certified Local Explanations for ReLU Networks via Tropical Polytope
-Geometry"*. It is written as a **from-scratch tutorial**: the sections follow the order a
+manuscript *"A Benchmark Approach Using Local Explanation for Shallow Neural
+Networks"*. It is written as a **from-scratch tutorial**: the sections follow the order a
 practitioner would *write* the code, each one explaining what is built, how the code
 implements it line by line, and how to check it works before moving on.
 
@@ -15,7 +15,7 @@ experiments/e1_*.py     (Step 8)     radius validation against a brute-force ora
 data/adult_model/       (Step 9)     the archived Adult MLP bundle (no retraining)
 experiments/e2_*.py     (Step 10)    within-AIP stability + bootstrap CIs  (Adult)
 experiments/e3_*.py     (Step 11)    KernelSHAP mechanism controls         (Adult)
-experiments/e3_repl.py  (Step 12)    two-cohort forensics on 4 datasets    (Table VI)
+experiments/e3_replication.py (Step 12) two-cohort forensics on 4 datasets (Table 8)
 experiments/misc_*.py   (Step 13)    runtimes, memory, radius stats, budgets
 verify.py + paper_values.json  (Step 14)  the claim checker (72/72 PASS)
 run_all.py              (Step 15)    the orchestrator

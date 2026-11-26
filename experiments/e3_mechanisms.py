@@ -2,14 +2,15 @@
 """
 Experiment E3 (Adult) — RQ3 attribution-interval controls, §V-C + §V-B claims
 on the closed-form Shapley value, feature-selection (l1) toggle, coalition
-budget, Shapley-Taylor interaction brackets, and IG containment (E5).
+budget, Shapley-Taylor interaction brackets, and IG containment (paper
+experiment E3a/b).
 
 Manuscript anchors:
   * "the exact Shapley value [w.r.t. the in-polytope baseline ball] yields a
     median Jaccard@3 of only 0.20" (0.38 chance of 0.00; cosine 0.45) — §V-B.
   * "neither toggling the l1 feature selection nor raising the coalition budget
     from 100 to 10,000 removes [the divergence]" (median per-point means 0.04)
-    — §V-C (Algorithm 1 controls).
+    — §V-C (KernelSHAP mechanism controls).
   * "limiting [KernelSHAP's] coalition budget to 10^4 ... reduces the relative
     error to ~9 × 10^-1" — §V-C.
   * "all second-order Shapley-Taylor interaction brackets vanish to <= 1e-9" —
@@ -17,7 +18,7 @@ Manuscript anchors:
   * "an in-polytope straight-line attribution path is provably constant" /
     IG containment: numeric Integrated-Gradients with an in-ball baseline and
     a zero baseline reproduces the closed form to machine precision (jac3 1.00,
-    rel-err ~7e-16 for the valid case) — E5 / §V-C.
+    rel-err ~7e-16 for the valid case) — E3a/b / §V-C.
 
 Outputs: results/e3_mechanisms.json
 """
@@ -132,7 +133,7 @@ def main():
         recs["exact_cos"].append(float((exact_shap @ kd0) /
                                        (np.linalg.norm(exact_shap) * np.linalg.norm(kd0) + 1e-30)))
 
-        # --- IG containment (E5): in-polytope baseline at ETA*r/2 ---
+        # --- IG containment (paper E3a/b): in-polytope baseline at ETA*r/2 ---
         b0 = x0 + (ETA * r / 2.0) * D[0]           # inside B(x0, eta*r)
         assert same_region(net, x0, b0), "baseline left the cell"
         gi_ip = numeric_ig(net, x0, b0, IG_STEPS)

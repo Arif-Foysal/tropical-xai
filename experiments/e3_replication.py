@@ -1,24 +1,32 @@
 #!/usr/bin/env python
 """
 Experiment E3 — cross-dataset replication of the E2 headline on Adult, COMPAS,
-German Credit and Diabetes 130-US (§V, Fig. 3, Table IV "replication";
-§V-C sampling-region claims; Fig. 13 AIP-radius data).
+German Credit and Diabetes 130-US (§V, Fig. 6, Table 8 "replication";
+Sec. V-C sampling-region claims; Table 7 escape-radius scale data).
 
-For each dataset: same model-family MLP (Adult from the bundled weights bundle;
-COMPAS/German/Diabetes re-trained fresh with the revision determinism spec;
-Diabetes uses the phase4 96-feature prep and the package MLP spec, which
-reproduces the archived test accuracy 0.889), N=80 working test points, 5
+Model provenance (matches the executed Kaggle kernels whose numbers Table 8
+reports): Adult is loaded from the bundled phase-2a weights (data/adult_model/,
+103 model-input features); COMPAS, German Credit and Diabetes are retrained
+fresh with the deterministic package spec. German Credit uses the Kaggle CSV
+variant of the UCI set (26 model-input features) and Diabetes uses the 20k-row
+phase-4 preparation (96 model-input features) — the shipped results/
+e3_replication_*.json were produced by exactly these preparations, and
+verify.py checks reproduce them. The 5-seed and logit-target controls (E3f/
+E3e) run on the paper's Table-7 artifact models instead; see
+e3f_multiseed.py / e3e_logit_target.py for that provenance.
+
+For each dataset: same model-family MLP, N=80 working test points, 5
 directions, eta in {0.1, 0.5, 0.9}. Two explainer cohorts:
   * standard ("std") — global background (exactly the E2 phase2b recipe);
   * in-polytope ("inaip") — KernelSHAP background / LIME surrogate restricted
     to the ball B(x0, 0.95 r), which lies inside the attribution-invariance
-    polytope by Theorem 2.
+    polytope by Theorem 2 (the escape-radius bound, thm:radius).
 Metrics per (cohort, method, point, dir, eps): top-k Jaccard for k in {1,3,5,10},
 Spearman, cosine, attribution L2. Aggregated both as archive-style overall
 median (matches phase2_revision_*) and as the manuscript-style median over
-points of per-point mean over directions (matches Table IV).
+points of per-point mean over directions (matches Table 8).
 
-Also emits radius-vs-sigma_bar ratios for Fig. 13 (in scaled space
+Also emits radius-vs-sigma_bar ratios for Table 7 (in scaled space
 sigma_bar ~= 1.0 per dataset).
 
 Outputs: results/e3_replication_<dataset>.json  (one per dataset)

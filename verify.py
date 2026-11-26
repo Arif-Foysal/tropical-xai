@@ -36,6 +36,10 @@ def check(key, op, value, tol, got, load, dataset=None):
             ok = bool(v) == value
         return ok, f"{key}={v} vs expected {value}"
     if op == "approx":
+        if isinstance(value, list):
+            tols = tol if isinstance(tol, list) else [tol] * len(value)
+            ok = all(abs(a - b) <= t for a, b, t in zip(v, value, tols))
+            return ok, f"{key}={[round(x, 4) for x in v]} vs {value}"
         ok = abs(v - value) <= tol
         return ok, f"{key}={v:.6g} vs {value} \u00b1 {tol}"
     if op == "approx_pct":
@@ -98,7 +102,9 @@ def main():
             continue
         title = {"e1": "E1 synthetic radius", "e2": "E2 Adult stability + CIs",
                  "e3_mechanisms": "E3 mechanism controls",
-                 "e3_replication": "E3 replication (Table 6)",
+                 "e3_replication": "E3 replication (Table 8)",
+                 "e3e_logit": "E3e logit-target control",
+                 "e3f_multiseed": "E3f multi-seed replication",
                  "misc_metrics": "runtimes + memory"}[exp]
         print(f"\n== {title}")
         if "file" in cs:
@@ -157,6 +163,73 @@ def main():
                 total += 1
                 if ok:
                     print("  [OK]   inaip KernelSHAP below std on all datasets")
+                continue
+            if claim.get("key") == "logit_gate_max":
+                doc = got
+                vals = [doc["datasets"][ds]["logit_check_max_diff"] for ds in doc["datasets"]]
+                ok = all(v < claim["value"] for v in vals)
+                print((" [OK]" if ok else " [FAIL]")
+                      + f"  logit gate max|sigmoid-p1| = {max(vals):.2e} < {claim['value']:g}")
+                total += 1
+                fails += (not ok)
+                continue
+            if claim.get("key") in ("std.kshap.j3_mean", "std.lime.j3_mean",
+                                "inaip.kshap.j3_mean", "inaip.lime.j3_mean"):
+                cohort, method, metric = claim["key"].split(".")
+                v = [got["datasets"][ds]["agg"][f"{cohort}__{method}__{metric}"]
+                     for ds in ("compas", "german", "diabetes", "adult")]
+                ok = all(abs(a - b) <= t for a, b, t in zip(v, claim["value"], claim["tol"]))
+                if ok:
+                    print(f"  [OK]   {claim['key']} = {[round(x, 3) for x in v]}")
+                else:
+                    fails += 1
+                    print(f"  [FAIL] {claim['key']}: {[round(x, 3) for x in v]} vs "
+                          f"{claim['value']}  ({claim.get('cite', '')})")
+                total += 1
+                continue
+            if claim.get("key") == "seed42_reproduces_acc":
+                arts = json.loads((ROOT / "data" / "artifacts").glob("*_summary.json").__class__ and
+                                  (ROOT / "data" / "artifacts" / "adult_summary.json").read_text())
+                ok = True
+                for ds, doc_ds in got["datasets"].items():
+                    acc42 = doc_ds["per_seed"][0]["test_acc"]
+                    want = json.loads((ROOT / "data" / "artifacts" / f"{ds}_summary.json").read_text())["test_acc"]
+                    if abs(acc42 - want) > 1e-9:
+                        ok = False
+                        fails += 1
+                        print(f"  [FAIL] seed-42 {ds} acc {acc42:.4f} != archived {want:.4f}")
+                total += 1
+                if ok:
+                    print("  [OK]   seed-42 reproduces archived test accuracies on all 4 datasets")
+                continue
+            if claim.get("key", "").startswith("across."):
+                metric = claim["key"][len("across."):]
+                v = [got["datasets"][ds]["across_seeds"][metric]["median"] for ds in
+                     ("compas", "german", "diabetes", "adult")]
+                # compare at the paper's print precision (2 decimals): the paper
+                # prints median (IQR) rounded, so verify rounded values
+                ok = all(abs(round(a, 2) - b) <= t for a, b, t in zip(v, claim["value"], claim["tol"]))
+                iqr = claim.get("iqr")
+                extra = ""
+                if iqr and ok:
+                    for k, ds in enumerate(("compas", "german", "diabetes", "adult")):
+                        got_iqr = got["datasets"][ds]["across_seeds"][metric]["iqr"]
+                        if not (got_iqr[0] - 0.005 <= claim["value"][k] <= got_iqr[1] + 0.005):
+                            ok = False
+                            fails += 1
+                            print(f"  [FAIL] {metric} {ds}: paper median {claim['value'][k]} "
+                                  f"outside computed IQR {got_iqr}")
+                        if not ([round(x, 2) for x in got_iqr] == iqr[k]):
+                            ok = False
+                            fails += 1
+                            print(f"  [FAIL] {metric} {ds}: IQR {[round(x,3) for x in got_iqr]} "
+                                  f"vs paper {iqr[k]}")
+                if ok:
+                    print(f"  [OK]   {metric} medians = {[round(x,3) for x in v]}"
+                          + ("  (medians + printed IQRs match)" if iqr else ""))
+                else:
+                    print(f"  [FAIL] {claim['key']}: {v} vs {claim['value']}  ({claim.get('cite','')})")
+                total += 1
                 continue
             if "radius_scale" in claim:
                 rc = claim["radius_scale"]

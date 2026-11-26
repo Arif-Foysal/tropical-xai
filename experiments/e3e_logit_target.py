@@ -1,9 +1,10 @@
 #!/usr/bin/env python
 """Experiment E3e — logit-target control (manuscript §V, "Logit-target control").
 
-Question (reviewer R2-3): Theorem 1 covers the logit F(x), but the explainers
-score p1 = sigma(logit). Could the measured LIME/KernelSHAP instability be an
-artifact of the sigmoid nonlinearity? This experiment reruns the two-cohort
+Motivation: Theorem 1 certifies the logit F(x), but the explainers above
+score p1 = sigma(logit). The measured LIME/KernelSHAP instability could in
+principle be an artifact of the sigmoid nonlinearity rather than of the
+sampling region. This experiment reruns the two-cohort
 protocol with the RAW LOGIT as the explained function, on the archived models
 of all four datasets, and compares against the probability-target numbers.
 

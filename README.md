@@ -25,7 +25,31 @@ The paper's two headline findings, both reproduced by this package:
    the AIP removes most of that instability.
 
 `verify.py` re-derives **94 manuscript claims** from freshly executed
-experiments — the same gate the revision used.
+experiments — every number in the paper is checked against a rerun, and
+`python verify.py` alone re-checks the archived results in seconds.
+
+## Use as a library
+
+The engine is `tropical_core.py` — numpy-only, no framework lock-in. Drop it
+next to any trained sklearn MLP:
+
+```python
+from tropical_core import ReLUMLP, escape_radius, aip_constraints
+import numpy as np
+
+net = ReLUMLP.from_sklearn(mlp)          # any MLPClassifier (or raw weights)
+x0 = X_test[0]
+
+r, info = escape_radius(net, x0, norm="l2")   # exact distance to the nearest
+                                              # explanation change
+W, b, signs = aip_constraints(net, x0)        # the AIP as half-spaces:
+                                              # P(x0) = {x : signs*(W x + b) >= 0}
+```
+
+Every point within `r(x0)` of `x0` provably keeps the same logit-gradient
+attribution (Theorems 1–2); `aip_constraints` returns the polytope itself —
+per-ReLU half-spaces with the active path in `signs` — for sampling certified
+perturbations or checking containment (`np.all(signs * (W @ x + b) >= 0)`).
 
 ## Quick start
 

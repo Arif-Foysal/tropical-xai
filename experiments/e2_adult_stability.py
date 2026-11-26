@@ -9,7 +9,7 @@ perturbation is confined to B(x0, eta*r). Headline numbers at eta = 0.9:
                      LIME 0.77, KernelSHAP 0.54
     identical top3 : 100%, 99%, 86%, 56%, 24%
 
-Part B (E_eb, review-main): percentile bootstrap 95% CIs on the mean Jaccard@3
+Part B (bootstrap CIs): percentile bootstrap 95% CIs on the mean Jaccard@3
 at eta in {0.1, 0.5, 0.9} (KernelSHAP ns=50 subset, N=40). The KernelSHAP CI at
 eta=0.9 lies entirely below 0.30 (paper §V-B claim); the streaming-gradient CI
 is a degenerate point at 1.0.

@@ -52,7 +52,7 @@ def main():
     axb.set_ylabel("cases")
     axb.set_title("(b)", loc="left")
     frac = data["tight_within_5pct_fraction"]
-    # R2-13b: annotate the max explicitly so the text's "max 19.6%" cannot be
+    # Annotate the max explicitly so the "max 19.6%" text claim cannot be
     # misread against the last histogram bin edge (25%).
     axb.text(0.97, 0.95,
              f"{frac*100:.0f}% below 5%\nmax |rel err|: {np.max(rel)*100:.1f}%",

@@ -2,8 +2,8 @@
 """Experiment E3f — multi-seed replication (manuscript §V, "Stability across
 retrained models").
 
-Question (reviewers R1-6 / R2-11): the paper's headline cohorts use one
-trained model per dataset. Do the conclusions survive retraining? This
+Motivation: the paper's headline cohorts use one trained model per dataset,
+so the natural question is whether the conclusions survive retraining. This
 experiment retrains each dataset's MLP over five independent runs (seeds
 42-46, identical architecture/preprocessing/split spec) and repeats the
 two-cohort protocol per seed, reporting the across-seed median and IQR.
